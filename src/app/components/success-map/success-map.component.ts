@@ -26,7 +26,7 @@ import * as wxDetailsActions from 'store/wxDetails/wxDetails.actions';
       <gawmas-loading />
     }
 
-    <gawmas-wx-details #wxDetailsDrawer [isAdmin]="false" />
+    <gawmas-wx-details #wxDetailsDrawer [isAdmin]="false" (closeEvent)="modalClosed()" />
 
     <!-- Filter modal (mobile) -->
     <gawmas-success-map-filters-modal #filtersModal (closeEvent)="modalClosed()" />
@@ -42,7 +42,7 @@ import * as wxDetailsActions from 'store/wxDetails/wxDetails.actions';
         </div>
       </div>
 
-      <div id="map" class="md:flex-1 ml-0 flex-1 md:mt-1 md:border-t md:border-r md:border-b border-gray-500 md:rounded-br-xl md:rounded-tr-xl h-screen md:h-[75vh] w-full {{ mapVisible() ? 'visible' : 'hidden' }}">
+      <div id="map" class="md:flex-1 ml-0 flex-1 md:mt-1 md:border-t md:border-r md:border-b border-gray-500 md:rounded-br-xl md:rounded-tr-xl h-[90vh] md:h-[75vh] w-full {{ mapVisible() ? 'visible' : 'invisible' }}">
         <!-- Map -->
       </div>
     </div>
@@ -71,7 +71,7 @@ export class SuccessMapComponent implements AfterViewInit, OnDestroy {
   private _legend = (L as any).control({ position: 'topright' });
   private _title = (L as any).control({ position: 'topright' });
   private _mapCtrls = (L as any).control({ positision: 'topright' });
-  private _openFilters = (L as any).control({ position: 'bottomleft' });
+  private _mobileFiltersBtn = (L as any).control({ position: 'bottomleft' });
 
   mapVisible = signal(true);
   legendVisible = signal(true);
@@ -240,12 +240,17 @@ export class SuccessMapComponent implements AfterViewInit, OnDestroy {
 
       this._addGeorgiaBoundary();
 
-      this._openFilters.onAdd = () => {
-        let openFiltersElement = L.DomUtil.create('button', 'btn btn-primary btn-mini animate-jump-in animate-delay-100 animate-once md:invisible visible openFilters');
-        openFiltersElement.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 1 1-3 0m3 0a1.5 1.5 0 1 0-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-9.75 0h9.75" /></svg>&nbsp;Map Type<div class="count-badge">1</div>`;
-        return openFiltersElement;
+      this._mobileFiltersBtn.onAdd = () => {
+        const mobileFilterBtnClasses: string = `btn btn-primary btn-mini animate-jump-in animate-delay-100 animate-once md:invisible visible openFilters`;
+        let mobileFiltersBtn = L.DomUtil.create('button', mobileFilterBtnClasses);
+        mobileFiltersBtn.innerHTML = `
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="size-6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 1 1-3 0m3 0a1.5 1.5 0 1 0-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-9.75 0h9.75" />
+          </svg>&nbsp;Map Type<div class="count-badge">1</div>`;
+        return mobileFiltersBtn;
       };
-      this._openFilters.addTo(this._map);
+      this._mobileFiltersBtn.addTo(this._map);
 
     }
   }
@@ -396,6 +401,8 @@ export class SuccessMapComponent implements AfterViewInit, OnDestroy {
       }
     }
     this._router.navigate(['/maps'], extras);
+
+    // this.toggleMapViz();
   }
 
   openWxResults(huntId: number) {
@@ -408,7 +415,10 @@ export class SuccessMapComponent implements AfterViewInit, OnDestroy {
     this._router.navigate(['/maps'], {
       queryParams: { wx: huntId },
       relativeTo: this._activatedRoute,
-      replaceUrl: true });
+      replaceUrl: true
+    });
+
+    // this.toggleMapViz();
   }
 
   @HostListener('document:click', ['$event'])
@@ -426,6 +436,7 @@ export class SuccessMapComponent implements AfterViewInit, OnDestroy {
             sort: ''
           }
         }));
+      this.toggleMapViz();
       this.openResults(+data![0]);
     } else if (event.target.classList.contains("zoomFull")) { // Full Extent button ...
       this._store.dispatch(successMapActions.setZoomFull({ value: true }));
@@ -443,11 +454,16 @@ export class SuccessMapComponent implements AfterViewInit, OnDestroy {
 
   toggleMapViz(): void {
     this.mapVisible.set(!this.mapVisible());
+    const mobileFiltersBtn = document.getElementsByClassName('openFilters')[0];
+    if (mobileFiltersBtn) {
+      mobileFiltersBtn.classList.remove(this.mapVisible() ? 'invisible' : 'visible');
+      mobileFiltersBtn.classList.add(this.mapVisible() ? 'visible' : 'invisible');
+    }
   }
 
   modalClosed() {
-    // this.toggleMapViz();
-    this.mapVisible.set(true);
+    this.toggleMapViz();
+    // this.mapVisible.set(true);
     this._router.navigateByUrl('/maps', { replaceUrl: true });
   }
 

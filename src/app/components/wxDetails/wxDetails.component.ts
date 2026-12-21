@@ -1,4 +1,4 @@
-import { Component, Input, ViewChild, inject, input } from "@angular/core";
+import { Component, Input, ViewChild, inject, input, output } from "@angular/core";
 import { ActivatedRoute, Router } from "@angular/router";
 import { NgIcon } from "@ng-icons/core";
 import { Store } from "@ngrx/store";
@@ -25,6 +25,7 @@ export class WxDetailsComponent {
   @ViewChild('wxDetailsDrawer') wxDetailsDrawer: DrawerComponent | undefined;
 
   isAdmin = input.required<boolean>();
+  closeEvent = output();
 
   private _store = inject(Store<AppStateInterface>);
   private _router = inject(Router);

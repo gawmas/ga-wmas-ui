@@ -3,13 +3,27 @@
   "compilerOptions": {
     "baseUrl": "./src/app/",
     "paths": {
-      "@environment": ["environments/environment"],
-      "@shared-imports": ["_shared/index"],
-      "@components": ["components"],
-      "@model": ["_shared/model"],
-      "@store-model": ["_shared/model/store"],
-      "@services": ["_shared/services"],
-      "@pipes": ["_shared/pipes"]
+      "@environment": [
+        "environments/environment"
+      ],
+      "@shared-imports": [
+        "_shared/index"
+      ],
+      "@components": [
+        "components"
+      ],
+      "@model": [
+        "_shared/model"
+      ],
+      "@store-model": [
+        "_shared/model/store"
+      ],
+      "@services": [
+        "_shared/services"
+      ],
+      "@pipes": [
+        "_shared/pipes"
+      ]
     },
     "outDir": "./dist/out-tsc",
     "forceConsistentCasingInFileNames": true,
@@ -23,7 +37,7 @@
     "sourceMap": true,
     "declaration": false,
     "experimentalDecorators": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "importHelpers": true,
     "target": "ES2022",
     "module": "ES2022",
