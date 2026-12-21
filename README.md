@@ -1,6 +1,6 @@
 # Georgia WMAs - Frontend
 
-Angular 17 frontend for georgiawmas.com
+Angular 20 frontend for georgiawmas.com
 
 ## Dependencies
 
