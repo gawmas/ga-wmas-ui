@@ -1,5 +1,5 @@
 # Base image
-FROM node:18.19-alpine3.19
+FROM node:22.24-alpine3.25
 
 # Set working directory
 WORKDIR /usr/gawmas/src/app

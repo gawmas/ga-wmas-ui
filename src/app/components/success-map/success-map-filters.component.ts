@@ -150,11 +150,11 @@ export class SuccessMapFiltersComponent implements OnInit, OnDestroy {
   }
 
   updateMapType(mapType: string) {
-    this.mapFilterForm.controls.mapType.setValue(mapType, { emitEvent: false });
+    this.mapFilterForm.controls.mapType.setValue(mapType);
   }
 
   updateWeapon(weaponId: string) {
-    this.mapFilterForm.controls.weapon.setValue(weaponId, { emitEvent: false });
+    this.mapFilterForm.controls.weapon.setValue(weaponId);
   }
 
 }

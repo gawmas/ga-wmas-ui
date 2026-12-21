@@ -10,9 +10,9 @@ import { Subject } from "rxjs";
   standalone: true,
   template: `
     <div [id]="targetElement"
-      class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full"
+      class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-screen h-[calc(100%-1rem)] max-h-full"
       tabindex="-1">
-      <div class="relative max-h-full lg:max-w-[1024px] w-[90%]">
+      <div class="relative max-h-full max-w-[100%] w-screen h-screen">
         <div class="relative rounded-2xl shadow bg-gray-700 text-gray-200">
           <ng-content></ng-content>
         </div>

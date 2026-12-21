@@ -1,4 +1,4 @@
-import { Component, Input, Output } from "@angular/core";
+import { Component, input, OnInit, Output } from "@angular/core";
 import { DrawerCloseEvent } from "@model";
 import { Drawer, DrawerInterface, DrawerOptions, InstanceOptions } from "flowbite";
 import { Subject } from "rxjs";
@@ -7,16 +7,16 @@ import { Subject } from "rxjs";
   selector: 'gawmas-drawer',
   standalone: true,
   template: `
-    <div [id]="targetElement"
+    <div [id]="targetElement()" data-modal-backdrop="static"
       class="fixed w-[100%] z-100 lg:w-10/12 top-0 left-0 z-40 h-screen overflow-y-auto transition-transform -translate-x-full bg-gray-800"
       tabindex="-1">
       <ng-content></ng-content>
     </div>
   `
 })
-export class DrawerComponent {
+export class DrawerComponent implements OnInit {
 
-  @Input() targetElement = '';
+  targetElement = input.required<string>();
 
   private closeEventSubject = new Subject<DrawerCloseEvent>();
   @Output() closeEvent: Subject<DrawerCloseEvent> = this.closeEventSubject;
@@ -30,17 +30,21 @@ export class DrawerComponent {
     backdropClasses: 'bg-gray-900/80 backdrop-blur-sm fixed inset-0 z-30',
   };
 
-  instanceOptions: InstanceOptions = {
-    id: `${this.targetElement}`,
-    override: true
-  };
+  instanceOptions: InstanceOptions = {};
 
   drawer: DrawerInterface = {} as DrawerInterface;
 
   closeAction: DrawerCloseEvent = { closed: false };
 
+  ngOnInit(): void {
+    this.instanceOptions = {
+      id: `${this.targetElement()}`,
+      override: true
+    }
+  }
+
   public open(): void {
-    let element = document.getElementById(this.targetElement) as HTMLElement;
+    let element = document.getElementById(this.targetElement()) as HTMLElement;
     this.drawer = new Drawer(element, this.options, this.instanceOptions);
     this.drawer.show();
   }
